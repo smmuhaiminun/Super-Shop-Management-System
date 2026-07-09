@@ -177,7 +177,7 @@ void showLowStockAlert() {
         printf("No low stock products.\n");
     }
 
-    printf("=====================================\n");
+    printf("====================================\n");
 }
 
 // View all products
