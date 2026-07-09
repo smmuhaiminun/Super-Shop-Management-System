@@ -298,6 +298,30 @@ void updateProduct() {
     printf("\nProduct Not Found!\n");
 }
 
+// Delete product
+void deleteProduct() {
+    int id, i, j;
+
+    printf("\nEnter Product ID to Delete: ");
+    scanf("%d", &id);
+
+    for(i = 0; i < productCount; i++) {
+        if(products[i].id == id) {
+            for(j = i; j < productCount - 1; j++) {
+                products[j] = products[j + 1];
+            }
+
+            productCount--;
+            saveProducts();
+
+            printf("\nProduct Deleted Successfully!\n");
+            return;
+        }
+    }
+
+    printf("\nProduct Not Found!\n");
+}
+
 // Sell product
 void sellProduct() {
     int id, qty, i;
@@ -384,10 +408,12 @@ void adminPanel() {
         printf("\n===== ADMIN PANEL =====\n");
         printf("1. Add Product\n");
         printf("2. View All Products\n");
-        printf("3. Update Product\n");
-        printf("4. View Category Details\n");
-        printf("5. Change Admin Username & Password\n");
-        printf("6. Back\n");
+        printf("3. View Products by Category\n");
+        printf("4. Update Product\n");
+        printf("5. Delete Product\n");
+        printf("6. View Category Details\n");
+        printf("7. Change Admin Username & Password\n");
+        printf("8. Back\n");
 
         printf("Enter Choice: ");
         scanf("%d", &choice);
@@ -400,17 +426,23 @@ void adminPanel() {
                 viewProducts();
                 break;
             case 3:
-                updateProduct();
+                viewCategoryProducts();
                 break;
             case 4:
-                showCategoryDetails();
+                updateProduct();
                 break;
             case 5:
+                deleteProduct();
+                break;
+            case 6:
+                showCategoryDetails();
+                break;
+            case 7:
                 changeAdminCredentials();
                 break;
         }
 
-    } while(choice != 6);
+    } while(choice != 8);
 }
 
 // User panel
